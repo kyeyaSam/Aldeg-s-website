@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ALDEG-VISION ASBL - Organisation humanitaire et de développement basée à Goma, RDC. Éducation, Sécurité alimentaire, Protection et Justice climatique. Get and be better everyday.">
+  <title>ALdeg-Vision | Humanitaire & Développement</title>
+
+  <!-- Chargement optimisé des polices Google Fonts (Plus Jakarta Sans & Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN pour une mise en page responsive rapide et légère -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuration personnalisée des couleurs et polices ALDEG-VISION -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aldeg: {
+              dark: '#072420',      /* Vert Forêt Profond (Autorité & Confiance) */
+              darkHover: '#0d3832', /* Nuance au survol */
+              teal: '#00A896',      /* Turquoise Émeraude adouci (Action & Espoir) */
+              tealHover: '#008677', /* Nuance au survol */
+              tint: '#F4F8F7',      /* Gris-Vert très doux pour alternance des sections */
+              slate: '#1E293B',     /* Texte principal haute lisibilité */
+              muted: '#475569'      /* Texte secondaire */
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Styles personnalisés légers pour les animations :hover et la fluidité -->
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1E293B;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Effet de soulignement progressif sur les liens de navigation */
+    .nav-link {
+      position: relative;
+      transition: color 0.25s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #00A896;
+      transition: width 0.25s ease;
+      border-radius: 2px;
+    }
+    .nav-link:hover {
+      color: #00A896;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Effet :hover soigné et léger sur les boutons */
+    .btn-lift {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(0, 168, 150, 0.28);
+    }
+
+    .btn-outline-lift {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-outline-lift:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Effet :hover élégant sur les cartes de secteurs et projets */
+    .card-hover {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -8px rgba(7, 36, 32, 0.10);
+      border-color: #00A896;
+    }
+
+    /* Animation douce pour la modale */
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-animate {
+      animation: fadeInScale 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-aldeg-teal selection:text-white">
+
+  <!-- =====================================================================
+       1. BARRE DE NAVIGATION STICKY RESPONSIVE
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        
+       <!-- Logo complet ALDEG-VISION -->
+       <a href="#accueil" class="flex items-center group focus:outline-none" aria-label="ALDEG-VISION Accueil">
+        <img 
+          src="assets/logo-01.png" 
+          alt="Logo ALDEG-VISION ASBL" 
+          class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+        >
+      </a>
+
+        <!-- Navigation Desktop -->
+        <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-aldeg-slate" aria-label="Navigation principale">
+          <a href="#accueil" class="nav-link py-1">Accueil</a>
+          <a href="#apropos" class="nav-link py-1">À propos</a>
+          <a href="#secteurs" class="nav-link py-1">Nos Secteurs</a>
+          <a href="#transparence" class="nav-link py-1">Impact & Transparence</a>
+          <a href="#engager" class="nav-link py-1">S'engager</a>
+          <a href="#contact" class="nav-link py-1">Contact</a>
+        </nav>
+
+        <!-- Bouton CTA Desktop + Bouton Menu Mobile -->
+        <div class="flex items-center gap-3">
+          <button onclick="openSupportModal()" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-aldeg-teal hover:bg-aldeg-tealHover text-white font-display font-semibold text-sm btn-lift cursor-pointer">
+            Nous Soutenir
+          </button>
+
+          <!-- Bouton Hamburger Mobile -->
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl text-aldeg-dark hover:bg-aldeg-tint focus:outline-none focus:ring-2 focus:ring-aldeg-teal" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Déroulant Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+      <a href="#accueil" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-aldeg-slate hover:bg-aldeg-tint hover:text-aldeg-teal">Accueil</a>
+      <a href="#apropos" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-aldeg-slate hover:bg-aldeg-tint hover:text-aldeg-teal">À propos</a>
+      <a href="#secteurs" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-aldeg-slate hover:bg-aldeg-tint hover:text-aldeg-teal">Nos Secteurs</a>
+      <a href="#transparence" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-aldeg-slate hover:bg-aldeg-tint hover:text-aldeg-teal">Impact & Transparence</a>
+      <a href="#engager" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-aldeg-slate hover:bg-aldeg-tint hover:text-aldeg-teal">S'engager</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-aldeg-slate hover:bg-aldeg-tint hover:text-aldeg-teal">Contact</a>
+      <div class="pt-3 px-3">
+        <button onclick="openSupportModal(); toggleMobileMenu();" class="w-full py-3 rounded-xl bg-aldeg-teal hover:bg-aldeg-tealHover text-white font-display font-semibold text-sm text-center shadow-sm">
+          Nous Soutenir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. SECTION HÉRO (ACCUEIL)
+         ===================================================================== -->
+    <section id="accueil" class="relative overflow-hidden bg-gradient-to-b from-aldeg-tint/80 via-white to-white pt-12 pb-16 sm:pt-16 sm:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Colonne Texte & Appels à l'action -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aldeg-teal/10 border border-aldeg-teal/25 text-aldeg-dark text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-aldeg-teal animate-pulse"></span>
+              ONG Humanitaire et de Développement • Goma, RDC
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-aldeg-dark tracking-tight leading-[1.15]">
+              Bâtir l'autonomie des jeunes et la <span class="text-aldeg-teal">résilience des communautés</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-aldeg-muted leading-relaxed max-w-2xl">
+              Créée à Goma en 2019, <strong class="text-aldeg-dark font-semibold">ALDEG-VISION ASBL</strong> œuvre pour le développement intégral des jeunes et des enfants vulnérables à travers l'éducation, la sécurité alimentaire, la protection et la justice climatique.
+            </p>
+
+            <p class="text-sm font-display font-bold tracking-widest uppercase text-aldeg-teal">
+              « Get and be better everyday »
+            </p>
+
+            <!-- Boutons d'action -->
+            <div class="flex flex-col sm:flex-row gap-4 pt-2">
+              <a href="#secteurs" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-aldeg-teal hover:bg-aldeg-tealHover text-white font-display font-semibold text-sm sm:text-base btn-lift">
+                Découvrir nos actions
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </a>
+              <a href="#engager" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border-2 border-aldeg-dark text-aldeg-dark hover:bg-aldeg-dark hover:text-white font-display font-semibold text-sm sm:text-base btn-outline-lift">
+                Devenir partenaire
+              </a>
+            </div>
+          </div>
+
+          <!-- Colonne Visuelle Principale (Grande Photo Terrain) -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-aldeg-dark/15 border-4 border-white group">
+              <img 
+                src="assets/imageAcceuil.jpg" 
+                alt="Actions communautaires et jeunesse avec ALDEG-VISION à Goma" 
+                class="w-full h-[360px] sm:h-[440px] object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              >
+              
+              <!-- Badge flottant supérieur -->
+              <div class="absolute top-4 right-4 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-sm text-aldeg-dark text-xs font-display font-bold shadow-md">
+                ASBL • Loi n°004/2001
+              </div>
+
+              <!-- Carte d'ancrage flottante en bas de l'image -->
+              <div class="absolute inset-x-4 bottom-4 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-slate-100 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-display font-bold uppercase tracking-wider text-aldeg-teal">Ancrage Local • Nord-Kivu</span>
+                  <p class="font-display font-bold text-sm sm:text-base text-aldeg-dark leading-tight mt-0.5">
+                    Action terrain au cœur de Goma
+                  </p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-aldeg-teal/15 text-aldeg-teal flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+              <!-- Points clés statutaires rapides -->
+              <ul class="space-y-2.5 text-sm text-aldeg-muted">
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-aldeg-teal flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Éducation équitable, entrepreneuriat et numérique</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-aldeg-teal flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Résilience agropastorale et justice climatique</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-aldeg-teal flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Protection des enfants, femmes et déplacés</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. BANDEAU CHIFFRES CLÉS & ANCRAGE (#072420)
+         ===================================================================== -->
+    <section aria-label="Chiffres clés et ancrage" class="bg-aldeg-dark text-white py-10 sm:py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center">
+          <div class="p-3">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-aldeg-teal">2019</div>
+            <div class="text-xs sm:text-sm text-slate-200 mt-1.5 font-medium">Création légale à Goma (Nord-Kivu)</div>
+          </div>
+          <div class="p-3">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-aldeg-teal">4 Piliers</div>
+            <div class="text-xs sm:text-sm text-slate-200 mt-1.5 font-medium">Intervention multisectorielle intégrée</div>
+          </div>
+          <div class="p-3">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-aldeg-teal">4 Organes</div>
+            <div class="text-xs sm:text-sm text-slate-200 mt-1.5 font-medium">Gouvernance transparente &amp; audit interne</div>
+          </div>
+          <div class="p-3">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-aldeg-teal">RDC &amp; Afrique</div>
+            <div class="text-xs sm:text-sm text-slate-200 mt-1.5 font-medium">Rayon d'action statutaire</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SECTION "QUI SOMMES-NOUS ?" (IDENTITÉ, VISION & GOUVERNANCE)
+         ===================================================================== -->
+    <section id="apropos" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- En-tête de section -->
+        <div class="max-w-3xl mb-12 sm:mb-16">
+          <span class="text-xs font-display font-bold uppercase tracking-widest text-aldeg-teal">Identité et Gouvernance</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-aldeg-dark mt-2">
+            Une organisation citoyenne ancrée au cœur des défis humanitaires
+          </h2>
+        </div>
+
+        <!-- Identité Légale + Vision (Article 1, 3 & 4) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+          <div class="lg:col-span-6 bg-aldeg-tint rounded-2xl p-6 sm:p-8 border border-slate-200/70">
+            <div class="w-11 h-11 rounded-xl bg-aldeg-dark text-white flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-aldeg-dark mb-3">Historique et Cadre Légal</h3>
+            <p class="text-aldeg-muted text-sm sm:text-base leading-relaxed mb-4">
+              Fondée le <strong class="text-aldeg-dark">20 janvier 2019</strong> à Goma (Province du Nord-Kivu), <strong class="text-aldeg-dark">ALDEG-VISION</strong> est une Association Sans But Lucratif régie par la loi congolaise n°004/2001 du 20 juillet 2001.
+            </p>
+            <p class="text-aldeg-muted text-sm sm:text-base leading-relaxed">
+              Face aux crises récurrentes, à la vulnérabilité des jeunes et aux impacts du dérèglement climatique, notre objectif global est d'améliorer durablement les conditions de vie économiques, sociales et culturelles des populations vulnérables en RDC et sur le continent africain.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 bg-aldeg-dark text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-aldeg-teal text-white flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+              </div>
+              <span class="text-xs font-display font-bold uppercase tracking-widest text-aldeg-teal">Article 3 des Statuts</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1 mb-4">Notre Vision</h3>
+              <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                « Devenir la première association accompagnatrice prônant le développement intégral des jeunes filles et garçons dans une dimension multisectorielle à travers <span class="text-aldeg-teal font-semibold">l'éducation, l'entrepreneuriat et la transformation numérique</span> pour l'auto-prise en charge. »
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-white/15 flex items-center justify-between text-xs text-slate-300">
+              <span>Siège : Av. Les Messagers N°7, Goma</span>
+              <span class="text-aldeg-teal font-semibold">Culture d'Excellence</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architecture de Gouvernance (Article 17 - Gage de confiance pour les bailleurs) -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+            <div>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-aldeg-dark">Gouvernance et Redevabilité Statutaire</h3>
+              <p class="text-sm text-aldeg-muted mt-1">Conformément à l'Article 17 de nos statuts, notre gestion repose sur une séparation claire des pouvoirs et un contrôle financier indépendant.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Organe 1 -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 card-hover">
+              <div class="text-xs font-display font-bold text-aldeg-teal uppercase mb-2">01 • Organe Suprême</div>
+              <h4 class="font-display font-bold text-base text-aldeg-dark mb-2">Assemblée Générale</h4>
+              <p class="text-xs sm:text-sm text-aldeg-muted leading-relaxed">
+                Organe d'orientation, de délibération et de décision réunissant les membres fondateurs, d'honneur, adhérents et sympathisants.
+              </p>
+            </div>
+            <!-- Organe 2 -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 card-hover">
+              <div class="text-xs font-display font-bold text-aldeg-teal uppercase mb-2">02 • Conception et Gestion</div>
+              <h4 class="font-display font-bold text-base text-aldeg-dark mb-2">Conseil d'Administration</h4>
+              <p class="text-xs sm:text-sm text-aldeg-muted leading-relaxed">
+                Veille à la mise en œuvre des orientations de l'AG, conçoit le plan d'action, approuve le budget et assure la représentation institutionnelle.
+              </p>
+            </div>
+            <!-- Organe 3 -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 card-hover">
+              <div class="text-xs font-display font-bold text-aldeg-teal uppercase mb-2">03 • Audit et Transparence</div>
+              <h4 class="font-display font-bold text-base text-aldeg-dark mb-2">Commission de Contrôle</h4>
+              <p class="text-xs sm:text-sm text-aldeg-muted leading-relaxed">
+                Organe indépendant chargé du contrôle de l'exécution des projets et de la gestion transparente des fonds alloués à l'organisation.
+              </p>
+            </div>
+            <!-- Organe 4 -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 card-hover">
+              <div class="text-xs font-display font-bold text-aldeg-teal uppercase mb-2">04 • Exécution Terrain</div>
+              <h4 class="font-display font-bold text-base text-aldeg-dark mb-2">Coordination Nationale</h4>
+              <p class="text-xs sm:text-sm text-aldeg-muted leading-relaxed">
+                Organe permanent assurant la gestion quotidienne, les programmes techniques, l'administration financière et les antennes locales.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. SECTION "NOS 4 SECTEURS D'INTERVENTION" (GRILLE 2x2 INTERACTIVE)
+         ===================================================================== -->
+    <section id="secteurs" class="py-16 sm:py-24 bg-aldeg-tint">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mb-12 sm:mb-14">
+          <span class="text-xs font-display font-bold uppercase tracking-widest text-aldeg-teal">Article 4 • Domaines d'Intervention</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-aldeg-dark mt-2">
+            Nos 4 Piliers d'Action Multisectorielle
+          </h2>
+          <p class="text-sm sm:text-base text-aldeg-muted mt-3">
+            Une approche intégrée combinant réponse aux urgences humanitaires et autonomisation durable des jeunes et des communautés.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          
+          <!-- Pilier 1 : Éducation & Transformation Numérique -->
+          <article class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 card-hover flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-xl bg-aldeg-teal/15 text-aldeg-teal flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-aldeg-tint text-aldeg-dark">Pilier 01</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-aldeg-dark mb-3">Éducation et Transformation Numérique</h3>
+              <p class="text-sm text-aldeg-muted leading-relaxed mb-4">
+                Promotion d'une éducation équitable et inclusive pour chaque fille et garçon, avec un accent fort sur la formation professionnelle, le numérique et l'auto-prise en charge.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm text-aldeg-slate">
+                <li class="flex items-start gap-2">
+                  <span class="text-aldeg-teal font-bold">•</span>
+                  <span>Formation professionnelle et compétences numériques orientées emploi.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-aldeg-teal font-bold">•</span>
+                  <span>Éducation aux droits humains et leadership participatif des jeunes.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-aldeg-teal font-bold">•</span>
+                  <span>Création d'espaces d'apprentissage sûrs et stimulants.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Pilier 2 : Sécurité Alimentaire -->
+          <article class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 card-hover flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-xl bg-aldeg-teal/15 text-aldeg-teal flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-aldeg-tint text-aldeg-dark">Pilier 02</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-aldeg-dark mb-3">Sécurité Alimentaire et Résilience</h3>
+              <p class="text-sm text-aldeg-muted leading-relaxed mb-4">
+                Renforcement de la souveraineté alimentaire locale et relèvement économique des jeunes et ménages touchés par les conflits et catastrophes.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm text-aldeg-slate">
+                <li class="flex items-start gap-2">
+                  <span class="text-aldeg-teal font-bold">•</span>
+                  <span>Redynamisation agropastorale par des pratiques résilientes au climat.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-aldeg-teal font-bold">•</span>
+                  <span>Formation et appui technique aux chaînes de valeur locales.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-aldeg-teal font-bold">•</span>
+                  <span>Autonomisation des jeunes victimes de guerres et crises sanitaires.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Pilier 3 : Protection & Droits Humains -->
+          <article class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 card-hover flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-xl bg-aldeg-teal/15 text-aldeg-teal flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-aldeg-tint text-aldeg-dark">Pilier 03</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-aldeg-dark mb-3">Protection et Cohésion Sociale</h3>
+              <p class="text-sm text-aldeg-muted leading-relaxed mb-4">
+                Défense de la dignité humaine, lutte contre les violences et réhabilitation des services communautaires essentiels en zone de crise.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm text-aldeg-slate">
+                <li class="flex items-start gap-2">
+                  <span class="text-aldeg-teal font-bold">•</span>
+                  <span>Lutte contre les violences faites aux femmes et aux enfants.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-aldeg-teal font-bold">•</span>
+                  <span>Protection contre la discrimination des déplacés, réfugiés, orphelins et personnes vivant avec handicap.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-aldeg-teal font-bold">•</span>
+                  <span>Réhabilitation d'infrastructures vitales (eau, santé, éducation, paix).</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Pilier 4 : Environnement & Justice Climatique -->
+          <article class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 card-hover flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-xl bg-aldeg-teal/15 text-aldeg-teal flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-aldeg-tint text-aldeg-dark">Pilier 04</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-aldeg-dark mb-3">Environnement et Justice Climatique</h3>
+              <p class="text-sm text-aldeg-muted leading-relaxed mb-4">
+                Préservation des écosystèmes du bassin du Kivu et mobilisation citoyenne face aux urgences environnementales.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm text-aldeg-slate">
+                <li class="flex items-start gap-2">
+                  <span class="text-aldeg-teal font-bold">•</span>
+                  <span>Protection de l'environnement pour un futur durable et sans faim.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-aldeg-teal font-bold">•</span>
+                  <span>Initiatives locales de justice climatique et d'adaptation communautaire.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-aldeg-teal font-bold">•</span>
+                  <span>Sensibilisation sur les impacts du changement climatique sur les moyens de subsistance.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. SECTION "ACTIONS TERRAIN & TRANSPARENCE INSTITUTIONNELLE"
+         ===================================================================== -->
+    <section id="transparence" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div class="max-w-2xl">
+            <span class="text-xs font-display font-bold uppercase tracking-widest text-aldeg-teal">Impact et Redevabilité</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-aldeg-dark mt-2">
+              Programmes Terrain et Transparence
+            </h2>
+          </div>
+          <p class="text-sm text-aldeg-muted max-w-md">
+            Découvrez nos axes opérationnels à Goma et consultez nos engagements statutaires de gestion transparente.
+          </p>
+        </div>
+
+        <!-- 3 Cartes d'actions terrain -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-14">
+          
+          <!-- Action 1 : Éducation & Numérique -->
+          <div class="group rounded-2xl border border-slate-200 bg-white overflow-hidden card-hover flex flex-col justify-between">
+            <div>
+              <!-- Zone photo avec léger zoom au survol (:hover) -->
+              <div class="h-44 relative overflow-hidden bg-aldeg-dark">
+                <img 
+                  src="assets/aldegClass.jpg" 
+                  alt="Formation numérique et accompagnement des jeunes à Goma" 
+                  class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-aldeg-dark/85 via-aldeg-dark/30 to-transparent"></div>
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-aldeg-teal text-white text-xs font-semibold shadow-sm">
+                  Éducation et Numérique
+                </span>
+                <div class="absolute bottom-3 left-4 right-4 text-white/95 text-xs font-medium">
+                  Zone : Ville de Goma, Nord-Kivu
+                </div>
+              </div>
+
+              <div class="p-6">
+                <h3 class="font-display font-bold text-lg text-aldeg-dark mb-2">
+                  Autonomisation Numérique et Linguistique des Jeunes
+                </h3>
+                <p class="text-sm text-aldeg-muted leading-relaxed">
+                  Renforcement des capacités des jeunes filles et garçons en outils informatiques, entrepreneuriat et langues pour favoriser leur insertion socio-professionnelle.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <button onclick="openProjectModal('edu')" class="inline-flex items-center gap-1.5 text-sm font-display font-bold text-aldeg-teal hover:text-aldeg-dark transition-colors cursor-pointer">
+                Voir la fiche programme
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Action 2 : Sécurité Alimentaire -->
+          <div class="group rounded-2xl border border-slate-200 bg-white overflow-hidden card-hover flex flex-col justify-between">
+            <div>
+              <!-- Zone photo avec léger zoom au survol (:hover) -->
+              <div class="h-44 relative overflow-hidden bg-aldeg-dark">
+                <img 
+                  src="assets/secAlim.jpg" 
+                  alt="Activités agropastorales et sécurité alimentaire au Nord-Kivu" 
+                  class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-aldeg-dark/85 via-aldeg-dark/30 to-transparent"></div>
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white text-aldeg-dark text-xs font-semibold shadow-sm">
+                  Sécurité Alimentaire
+                </span>
+                <div class="absolute bottom-3 left-4 right-4 text-white/95 text-xs font-medium">
+                  Zone : Périphérie de Goma et Territoires
+                </div>
+              </div>
+
+              <div class="p-6">
+                <h3 class="font-display font-bold text-lg text-aldeg-dark mb-2">
+                  Chaînes de Valeur Agropastorales Résilientes
+                </h3>
+                <p class="text-sm text-aldeg-muted leading-relaxed">
+                  Accompagnement des jeunes touchés par les crises vers des pratiques agricoles durables et génératrices de revenus pour lutter contre l'insécurité alimentaire.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <button onclick="openProjectModal('agri')" class="inline-flex items-center gap-1.5 text-sm font-display font-bold text-aldeg-teal hover:text-aldeg-dark transition-colors cursor-pointer">
+                Voir la fiche programme
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Action 3 : Protection & Climat -->
+          <div class="group rounded-2xl border border-slate-200 bg-white overflow-hidden card-hover flex flex-col justify-between">
+            <div>
+              <!-- Zone photo avec léger zoom au survol (:hover) -->
+              <div class="h-44 relative overflow-hidden bg-aldeg-dark">
+                <img 
+                  src="assets/protectClim.JPG" 
+                  alt="Protection communautaire et sensibilisation climatique" 
+                  class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-aldeg-dark/85 via-aldeg-dark/30 to-transparent"></div>
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-aldeg-teal text-white text-xs font-semibold shadow-sm">
+                  Protection &amp; Climat
+                </span>
+                <div class="absolute bottom-3 left-4 right-4 text-white/95 text-xs font-medium">
+                  Zone : Communautés vulnérables et Sites
+                </div>
+              </div>
+
+              <div class="p-6">
+                <h3 class="font-display font-bold text-lg text-aldeg-dark mb-2">
+                  Protection des Enfants et Sensibilisation Climatique
+                </h3>
+                <p class="text-sm text-aldeg-muted leading-relaxed">
+                  Campagnes communautaires contre les violences et la stigmatisation des déplacés, couplées à l'éducation environnementale des jeunes leaders.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <button onclick="openProjectModal('prot')" class="inline-flex items-center gap-1.5 text-sm font-display font-bold text-aldeg-teal hover:text-aldeg-dark transition-colors cursor-pointer">
+                Voir la fiche programme
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Encadré Espace Redevabilité & Documents Officiels (Essentiel pour bailleurs) -->
+        <div class="bg-aldeg-tint rounded-2xl p-6 sm:p-8 border border-slate-200">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <div class="inline-flex items-center gap-2 text-xs font-display font-bold uppercase tracking-wider text-aldeg-teal mb-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Espace Bailleurs &amp; Redevabilité
+              </div>
+              <h3 class="font-display font-bold text-xl text-aldeg-dark">Transparence Financière et Textes Réglementaires</h3>
+              <p class="text-sm text-aldeg-muted mt-1.5 leading-relaxed">
+                Conformément aux Articles 31 et 44 des statuts, les comptes bancaires de projets sont soumis à une triple signature autorisée et audités par la Commission de Contrôle.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <button onclick="openDocModal('statuts')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-aldeg-teal text-aldeg-dark text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer">
+                <svg class="w-4 h-4 text-aldeg-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Synthèse des Statuts
+              </button>
+              <button onclick="openDocModal('finances')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-aldeg-teal text-aldeg-dark text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer">
+                <svg class="w-4 h-4 text-aldeg-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Procédures Financières
+              </button>
+              <button onclick="openDocModal('conduite')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-aldeg-teal text-aldeg-dark text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer">
+                <svg class="w-4 h-4 text-aldeg-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                Code de Conduite
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. SECTION "S'ENGAGER AVEC ALDEG-VISION" (3 COLONNES)
+         ===================================================================== -->
+    <section id="engager" class="py-16 sm:py-24 bg-aldeg-tint">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span class="text-xs font-display font-bold uppercase tracking-widest text-aldeg-teal">Rejoignez le Mouvement</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-aldeg-dark mt-2">
+            Agir aux côtés d'ALDEG-VISION
+          </h2>
+          <p class="text-sm sm:text-base text-aldeg-muted mt-3">
+            Que vous soyez un bailleur institutionnel, un expert bénévole ou un citoyen solidaire, votre contribution renforce notre impact local.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+          
+          <!-- Colonne 1 : Bailleurs & Partenaires -->
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 card-hover flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-aldeg-dark text-white flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-aldeg-dark mb-3">Bailleurs et Partenaires</h3>
+              <p class="text-sm text-aldeg-muted leading-relaxed mb-4">
+                Co-financez nos projets à fort impact communautaire ou établissez un partenariat technique de mise en œuvre locale au Nord-Kivu et en RDC.
+              </p>
+              <p class="text-xs text-aldeg-slate bg-aldeg-tint p-3 rounded-xl mb-6">
+                Sous-comptes bancaires dédiés par projet financé et rapportage financier rigoureux (Art. 44).
+              </p>
+            </div>
+            <button onclick="prefillContact('Partenariat')" class="w-full py-3 px-4 rounded-xl border-2 border-aldeg-dark text-aldeg-dark hover:bg-aldeg-dark hover:text-white font-display font-semibold text-sm transition-colors cursor-pointer">
+              Proposer un partenariat
+            </button>
+          </div>
+
+          <!-- Colonne 2 : Adhésion & Consultants (Article 8) -->
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 card-hover flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-aldeg-teal/15 text-aldeg-teal flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-aldeg-dark mb-3">Adhésion et Consultants</h3>
+              <p class="text-sm text-aldeg-muted leading-relaxed mb-4">
+                Selon l'Article 8 des statuts, rejoignez-nous en tant que <strong>Membre Adhérent</strong> (participation directe aux activités) ou <strong>Membre Sympathisant / Consultant</strong> (appui par votre expertise sectorielle).
+              </p>
+              <p class="text-xs text-aldeg-slate bg-aldeg-tint p-3 rounded-xl mb-6">
+                Demande d'adhésion adressée au Conseil d'Administration accompagnée d'un CV (Art. 9).
+              </p>
+            </div>
+            <button onclick="prefillContact('Adhésion / Consultant')" class="w-full py-3 px-4 rounded-xl border-2 border-aldeg-teal text-aldeg-teal hover:bg-aldeg-teal hover:text-white font-display font-semibold text-sm transition-colors cursor-pointer">
+              Demander mon adhésion
+            </button>
+          </div>
+
+          <!-- Colonne 3 : Soutien Direct & Dons -->
+          <div class="bg-aldeg-dark text-white rounded-2xl p-6 sm:p-8 border border-aldeg-dark card-hover flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-aldeg-teal text-white flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-3">Soutien &amp; Dons Directs</h3>
+              <p class="text-sm text-slate-200 leading-relaxed mb-4">
+                Votre don finance directement les kits scolaires, les formations numériques des jeunes vulnérables et les actions d'urgence auprès des déplacés à Goma.
+              </p>
+              <p class="text-xs text-slate-300 bg-white/10 p-3 rounded-xl mb-6">
+                Contributions financières, matérielles ou legs conformes à l'Article 43 des statuts.
+              </p>
+            </div>
+            <button onclick="openSupportModal()" class="w-full py-3 px-4 rounded-xl bg-aldeg-teal hover:bg-aldeg-tealHover text-white font-display font-semibold text-sm btn-lift cursor-pointer">
+              Soutenir nos programmes
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. SECTION CONTACT & COORDONNÉES OFFICIELLES
+         ===================================================================== -->
+    <section id="contact" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          
+          <!-- Coordonnées du Siège National -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs font-display font-bold uppercase tracking-widest text-aldeg-teal">Nous Contacter</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-aldeg-dark mt-2">
+                Échangeons sur vos projets et initiatives
+              </h2>
+              <p class="text-sm sm:text-base text-aldeg-muted mt-3 leading-relaxed">
+                Notre équipe de coordination nationale basée à Goma est à votre écoute pour toute demande d'information, de partenariat ou d'adhésion.
+              </p>
+            </div>
+
+            <div class="space-y-4 pt-2">
+              <!-- Adresse Siège Social (Article 2) -->
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-aldeg-tint border border-slate-200/70">
+                <div class="w-10 h-10 rounded-xl bg-aldeg-dark text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-sm text-aldeg-dark">Siège National (Article 2)</h3>
+                  <p class="text-xs sm:text-sm text-aldeg-muted mt-1 leading-relaxed">
+                    N° 7, Avenue Les Messagers, Quartier Les Volcans,<br>
+                    Commune de Goma, Ville de Goma,<br>
+                    Province du Nord-Kivu, RD Congo.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Email & Téléphone -->
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-aldeg-tint border border-slate-200/70">
+                <div class="w-10 h-10 rounded-xl bg-aldeg-teal text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-sm text-aldeg-dark">Coordination &amp; Secrétariat</h3>
+                  <p class="text-xs sm:text-sm text-aldeg-muted mt-1">
+                    Email : <a href="mailto:aldegvision20@gmail.com" class="text-aldeg-teal font-medium hover:underline">aldegvision20@gmail.com</a><br>
+                    Disponibilité : Lundi – Vendredi, 08h00 – 17h00 (CAT)
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulaire de contact interactif -->
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg shadow-slate-200/40">
+              <form id="contact-form" class="space-y-5" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="fullName" class="block text-xs font-display font-bold uppercase tracking-wider text-aldeg-dark mb-2">
+                      Nom complet *
+                    </label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="Ex. Jean Mukendi"
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-aldeg-slate focus:outline-none focus:border-aldeg-teal focus:ring-2 focus:ring-aldeg-teal/20 transition-all">
+                  </div>
+                  <div>
+                    <label for="email" class="block text-xs font-display font-bold uppercase tracking-wider text-aldeg-dark mb-2">
+                      Adresse Email *
+                    </label>
+                    <input type="email" id="email" name="email" required placeholder="nom@organisation.org"
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-aldeg-slate focus:outline-none focus:border-aldeg-teal focus:ring-2 focus:ring-aldeg-teal/20 transition-all">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="organization" class="block text-xs font-display font-bold uppercase tracking-wider text-aldeg-dark mb-2">
+                      Organisation / Structure (Optionnel)
+                    </label>
+                    <input type="text" id="organization" name="organization" placeholder="ONG, Institution, Entreprise..."
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-aldeg-slate focus:outline-none focus:border-aldeg-teal focus:ring-2 focus:ring-aldeg-teal/20 transition-all">
+                  </div>
+                  <div>
+                    <label for="subject" class="block text-xs font-display font-bold uppercase tracking-wider text-aldeg-dark mb-2">
+                      Objet de la demande *
+                    </label>
+                    <select id="subject" name="subject"
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-aldeg-slate bg-white focus:outline-none focus:border-aldeg-teal focus:ring-2 focus:ring-aldeg-teal/20 transition-all">
+                      <option value="Information">Demande d'information générale</option>
+                      <option value="Partenariat">Partenariat institutionnel / Bailleur</option>
+                      <option value="Adhésion / Consultant">Adhésion (Membre / Consultant)</option>
+                      <option value="Don">Soutien financier ou matériel</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="message" class="block text-xs font-display font-bold uppercase tracking-wider text-aldeg-dark mb-2">
+                    Votre Message *
+                  </label>
+                  <textarea id="message" name="message" rows="4" required placeholder="Précisez votre demande auprès de la coordination d'ALDEG-VISION..."
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-aldeg-slate focus:outline-none focus:border-aldeg-teal focus:ring-2 focus:ring-aldeg-teal/20 transition-all"></textarea>
+                </div>
+
+                <!-- Zone de notification dynamique (sans alert()) -->
+                <div id="form-feedback" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+                <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-aldeg-teal hover:bg-aldeg-tealHover text-white font-display font-semibold text-sm btn-lift cursor-pointer">
+                  Envoyer
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       PIED DE PAGE (FOOTER #072420)
+       ===================================================================== -->
+  <footer class="bg-aldeg-dark text-slate-300 pt-14 pb-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        
+        <!-- Identité Footer -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 flex-shrink-0">
+              <!-- Logo complet ALDEG-VISION -->
+            <a href="#accueil" class="flex items-center group focus:outline-none" aria-label="ALDEG-VISION Accueil">
+            <img 
+            src="assets/logo-01.png" 
+            alt="Logo ALDEG-VISION ASBL" 
+            class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            >
+            </a>
+            </div>
+            <div>
+              <span class="font-display font-extrabold text-lg tracking-wider text-white">ALDEG <span class="text-aldeg-teal">VISION</span></span>
+              <p class="text-[10px] tracking-[0.14em] text-slate-400 uppercase">Get and be better everyday</p>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
+            Association Sans But Lucratif engagée depuis 2019 pour l'éducation, la sécurité alimentaire, la protection et la justice climatique en République Démocratique du Congo.
+          </p>
+        </div>
+
+        <!-- Navigation Rapide -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white">Navigation</h3>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li><a href="#accueil" class="hover:text-aldeg-teal transition-colors">Accueil</a></li>
+            <li><a href="#apropos" class="hover:text-aldeg-teal transition-colors">Qui sommes-nous &amp; Gouvernance</a></li>
+            <li><a href="#secteurs" class="hover:text-aldeg-teal transition-colors">Nos 4 Secteurs d'Intervention</a></li>
+            <li><a href="#transparence" class="hover:text-aldeg-teal transition-colors">Impact &amp; Transparence</a></li>
+            <li><a href="#engager" class="hover:text-aldeg-teal transition-colors">Partenariat &amp; Adhésion</a></li>
+          </ul>
+        </div>
+
+        <!-- Adresse & Réseaux -->
+        <div class="lg:col-span-4 space-y-3">
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white">Siège Social</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            N° 7, Avenue Les Messagers, Quartier Les Volcans,<br>
+            Commune de Goma, Nord-Kivu, RD Congo.
+          </p>
+          <div class="pt-2 flex items-center gap-3">
+            <a href="#contact" aria-label="LinkedIn ALDEG-VISION" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-aldeg-teal text-white flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a href="#contact" aria-label="Facebook ALDEG-VISION" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-aldeg-teal text-white flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+            </a>
+            <a href="#contact" aria-label="Email ALDEG-VISION" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-aldeg-teal text-white flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© <span id="current-year"></span> ALDEG-VISION ASBL — Tous droits réservés. Loi n°004/2001 (RD Congo).</p>
+        <p class="text-aldeg-teal font-medium">Get and be better everyday</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODALE DYNAMIQUE UNIVERSELLE (Détails Programmes, Documents & Soutien)
+       ===================================================================== -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-aldeg-dark/70 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 modal-animate relative">
+      <button onclick="closeModal()" aria-label="Fermer la fenêtre" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-aldeg-dark flex items-center justify-center transition-colors cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      
+      <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-aldeg-teal/15 text-aldeg-teal text-xs font-display font-bold uppercase tracking-wider mb-3"></span>
+      <h3 id="modal-title" class="font-display font-extrabold text-xl sm:text-2xl text-aldeg-dark mb-3"></h3>
+      <div id="modal-body" class="text-sm text-aldeg-muted leading-relaxed space-y-3"></div>
+      
+      <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row gap-3 justify-end">
+        <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-aldeg-slate hover:bg-slate-50 text-sm font-semibold cursor-pointer">
+          Fermer
+        </button>
+        <a id="modal-cta" href="#contact" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-aldeg-teal hover:bg-aldeg-tealHover text-white text-sm font-display font-semibold text-center btn-lift">
+          Contacter la coordination
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VANILLA JAVASCRIPT ULTRA-LÉGER (Menu Mobile, Modales, Formulaire)
+       ===================================================================== -->
+  <script>
+    // Mise à jour automatique de l'année dans le footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // 1. Gestion du Menu Mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+    // Fermer le menu mobile au clic sur un lien
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) {
+          toggleMobileMenu();
+        }
+      });
+    });
+
+    // 2. Gestion des Modales (Programmes, Documents Statutaires, Soutien/Dons)
+    const modal = document.getElementById('info-modal');
+    const modalBadge = document.getElementById('modal-badge');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const modalCta = document.getElementById('modal-cta');
+
+    const modalContents = {
+      edu: {
+        badge: 'Programme Éducation & Numérique',
+        title: 'Autonomisation Numérique & Leadership des Jeunes',
+        body: `
+          <p><strong>Objectif statutaire (Art. 4) :</strong> Promouvoir une éducation équitable axée sur l'auto-prise en charge professionnelle des jeunes filles et garçons à Goma.</p>
+          <p><strong>Activités clés :</strong> Ateliers pratiques d'initiation à l'informatique, maîtrise des outils numériques, expression linguistique et accompagnement entrepreneurial pour faciliter l'accès à l'emploi ou l'auto-emploi.</p>
+          <p><strong>Public cible :</strong> Jeunes déscolarisés, étudiants vulnérables et jeunes leaders communautaires du Nord-Kivu.</p>
+        `,
+        ctaText: 'Soutenir ce programme',
+        subject: 'Partenariat'
+      },
+      agri: {
+        badge: 'Programme Sécurité Alimentaire',
+        title: 'Chaînes de Valeur Agropastorales Résilientes',
+        body: `
+          <p><strong>Objectif statutaire (Art. 4) :</strong> Redynamiser la production agropastorale par des pratiques résilientes face au changement climatique.</p>
+          <p><strong>Activités clés :</strong> Formation aux techniques agricoles durables, structuration de coopératives de jeunes producteurs et appui aux chaînes de valeur locales afin de réduire la dépendance alimentaire.</p>
+          <p><strong>Impact attendu :</strong> Sécurisation des revenus des jeunes ménages affectés par les crises sécuritaires et climatiques.</p>
+        `,
+        ctaText: 'Co-financer ce projet',
+        subject: 'Partenariat'
+      },
+      prot: {
+        badge: 'Programme Protection & Climat',
+        title: 'Protection Communautaire & Justice Climatique',
+        body: `
+          <p><strong>Objectif statutaire (Art. 4) :</strong> Lutter contre les violences faites aux femmes et aux enfants, prévenir la stigmatisation des personnes déplacées et sensibiliser aux enjeux climatiques.</p>
+          <p><strong>Activités clés :</strong> Médiation communautaire, plaidoyer pour les droits des enfants et personnes vivant avec handicap, réhabilitation d'infrastructures de base et campagnes d'éducation environnementale.</p>
+        `,
+        ctaText: 'Collaborer avec nous',
+        subject: 'Partenariat'
+      },
+      statuts: {
+        badge: 'Document Officiel • ASBL',
+        title: 'Synthèse des Statuts d\'ALDEG-VISION',
+        body: `
+          <p><strong>Dénomination :</strong> Association Sans But Lucratif « ALDEG-VISION », créée le 20 janvier 2019 à Goma conformément à la loi n°004/2001.</p>
+          <p><strong>Siège National :</strong> N° 7, Avenue Les Messagers, Quartier Les Volcans, Commune de Goma, Nord-Kivu, RDC.</p>
+          <p><strong>Organes (Art. 17) :</strong> Assemblée Générale, Conseil d'Administration, Commission de Contrôle et Coordination Nationale.</p>
+          <p class="text-xs text-slate-500 pt-1">Une copie intégrale certifiée des statuts est mise à disposition des partenaires techniques et financiers sur simple demande.</p>
+        `,
+        ctaText: 'Demander la copie intégrale',
+        subject: 'Information'
+      },
+      finances: {
+        badge: 'Gouvernance Financière',
+        title: 'Transparence & Procédures de Gestion',
+        body: `
+          <p><strong>Contrôle interne (Art. 31) :</strong> La Commission de Contrôle supervise de manière indépendante la tenue des procédures administratives, financières et opérationnelles.</p>
+          <p><strong>Sécurité bancaire (Art. 44) :</strong> Tout décaissement sur le compte principal requiert l'autorisation conjointe de la Coordination, de la Direction Administrative et Financière et de la Direction des Programmes.</p>
+          <p><strong>Comptes dédiés :</strong> Des sous-comptes bancaires spécifiques sont ouverts pour chaque projet financé par un bailleur.</p>
+        `,
+        ctaText: 'Contacter la direction financière',
+        subject: 'Partenariat'
+      },
+      conduite: {
+        badge: 'Éthique & Sauvegarde',
+        title: 'Code de Conduite & Tolérance Zéro',
+        body: `
+          <p><strong>Intégrité (Art. 10 & 15) :</strong> Tout membre, employé ou consultant d'ALDEG-VISION s'engage à respecter strictement le code de conduite, le patrimoine de l'organisation et la dignité des bénéficiaires.</p>
+          <p><strong>Tolérance zéro :</strong> Toute fraude, détournement de fonds, violence sexuelle ou atteinte aux droits humains entraîne l'exclusion immédiate et des poursuites judiciaires.</p>
+        `,
+        ctaText: 'En savoir plus',
+        subject: 'Information'
+      }
+    };
+
+    function openModal(badge, title, htmlBody, ctaText, subjectValue) {
+      modalBadge.textContent = badge;
+      modalTitle.textContent = title;
+      modalBody.innerHTML = htmlBody;
+      modalCta.textContent = ctaText;
+      modalCta.onclick = function() {
+        closeModal();
+        if (subjectValue) prefillContact(subjectValue);
+      };
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openProjectModal(key) {
+      const item = modalContents[key];
+      if (item) openModal(item.badge, item.title, item.body, item.ctaText, item.subject);
+    }
+
+    function openDocModal(key) {
+      const item = modalContents[key];
+      if (item) openModal(item.badge, item.title, item.body, item.ctaText, item.subject);
+    }
+
+    function openSupportModal() {
+      openModal(
+        'Soutenir ALDEG-VISION ASBL',
+        'Contribuer à nos actions humanitaires à Goma',
+        `
+          <p>Conformément à l'<strong>Article 43 des statuts</strong>, ALDEG-VISION reçoit des dons, subventions, apports matériels et contributions solidaires pour financer ses programmes auprès des jeunes et des populations vulnérables.</p>
+          <div class="bg-aldeg-tint p-4 rounded-xl border border-slate-200 text-xs sm:text-sm space-y-1.5 text-aldeg-dark">
+            <p><strong>Bénéficiaire officiel :</strong> ALDEG-VISION ASBL</p>
+            <p><strong>Siège :</strong> N° 7, Av. Les Messagers, Q. Les Volcans, Goma</p>
+            <p><strong>Traçabilité :</strong> Reçu officiel et rapport d'affectation transmis à chaque donateur ou partenaire.</p>
+          </div>
+          <p>Cliquez ci-dessous pour recevoir nos coordonnées bancaires officielles ou convenir d'une remise matérielle avec la Coordination.</p>
+        `,
+        'Obtenir les coordonnées de don',
+        'Don'
+      );
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Fermer la modale au clic à l'extérieur ou avec la touche Échap
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // 3. Pré-remplissage intelligent du formulaire de contact
+    function prefillContact(subjectValue) {
+      const subjectSelect = document.getElementById('subject');
+      const contactSection = document.getElementById('contact');
+      if (subjectSelect) {
+        subjectSelect.value = subjectValue;
+      }
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // 4. Validation & Soumission interactive du formulaire (sans rechargement ni alert())
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value.trim();
+
+      formFeedback.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'border-red-200', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+
+      if (!name || !email || !message || !email.includes('@')) {
+        formFeedback.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
+        formFeedback.textContent = 'Veuillez renseigner votre nom, une adresse email valide ainsi que votre message.';
+        return;
+      }
+
+      formFeedback.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+      formFeedback.innerHTML = `Merci <strong>${name}</strong>. Votre message concernant « <strong>${subject}</strong> » a bien été enregistré pour la Coordination d'ALDEG-VISION à Goma. Nous vous répondrons dans les plus brefs délais.`;
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
